@@ -2,6 +2,8 @@ from circleshape import *
 from constants import *
 
 class Shot(CircleShape):
+    containers: tuple
+    
     def __init__(self, x, y, radius):
         super().__init__(x, y, radius)
 

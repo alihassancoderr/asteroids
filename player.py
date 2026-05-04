@@ -7,10 +7,13 @@ from shot import *
 
 
 class Player(CircleShape):
+    containers: tuple
+    
     def __init__(self, x, y):
         self.radius = PLAYER_RADIUS
         super().__init__(x, y,self.radius )
         self.rotation = 0
+        self.cooldown_timer = 0
 
 
     # in the Player class
@@ -33,9 +36,13 @@ class Player(CircleShape):
        self.rotation += PLAYER_TURN_SPEED * dt
     
     def update(self, dt):
+
+        self.cooldown_timer -= dt
+
         keys = pygame.key.get_pressed()
         if keys[pygame.K_SPACE]:
-         self.shoot()
+            if self.cooldown_timer <= 0:
+                self.shoot()
 
         if keys[pygame.K_a] or keys[pygame.K_LEFT]:
             self.rotate(dt)
@@ -56,3 +63,4 @@ class Player(CircleShape):
     def shoot(self):
      shot = Shot(self.position.x, self.position.y, SHOT_RADIUS)
      shot.velocity = pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
+     self.cooldown_timer = PLAYER_SHOOT_COOLDOWN_SECONDS

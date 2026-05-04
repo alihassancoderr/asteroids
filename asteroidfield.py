@@ -4,6 +4,7 @@ from asteroid import Asteroid
 from constants import *
 
 class AsteroidField(pygame.sprite.Sprite):
+    containers: tuple
     edges = [
         [
             pygame.Vector2(1, 0),
